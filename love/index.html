@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你单曲循环的歌，暴露你会爱上哪种人</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,#fdeef4 0%,#f3e8fd 55%,#e6e9fb 100%);
+    min-height:100vh;color:#3d2c3f;padding:20px 16px 40px}
+  .wrap{max-width:520px;margin:0 auto}
+  .card{background:rgba(255,255,255,.88);border-radius:24px;padding:28px 22px;
+    box-shadow:0 12px 40px rgba(160,110,180,.18);backdrop-filter:blur(6px)}
+  .tag{display:inline-block;background:linear-gradient(90deg,#f2a7c3,#b79ced);color:#fff;
+    font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:1px}
+  h1{font-size:26px;line-height:1.45;margin:16px 0 10px}
+  .sub{font-size:14px;line-height:1.8;color:#7a657e}
+  .meta{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+  .meta span{background:#f7eefb;color:#8a5fa8;font-size:12px;padding:5px 11px;border-radius:999px}
+  .btn{display:block;width:100%;border:none;cursor:pointer;margin-top:22px;padding:16px;
+    border-radius:16px;font-size:16px;font-weight:600;color:#fff;
+    background:linear-gradient(90deg,#ec7fa8,#9d7bea);box-shadow:0 8px 22px rgba(190,110,180,.35)}
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{background:#fff;color:#9d5fb8;border:1.5px solid #e3c8f2;box-shadow:none}
+  .progress{height:8px;background:#f0e2f5;border-radius:99px;overflow:hidden;margin:6px 0 18px}
+  .progress i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#f2a7c3,#9d7bea);transition:width .35s ease}
+  .qnum{font-size:12px;color:#a582b5;letter-spacing:2px}
+  .qtext{font-size:19px;line-height:1.6;font-weight:600;margin:10px 0 20px}
+  .opt{display:block;width:100%;text-align:left;cursor:pointer;margin-bottom:12px;padding:15px 16px;
+    border-radius:16px;border:1.5px solid #eeddf5;background:#fdf9fe;font-size:15px;line-height:1.6;color:#4a3550}
+  .opt:active,.opt.sel{border-color:#c99ae0;background:#f8ecfc}
+  .back{background:none;border:none;color:#a582b5;font-size:13px;cursor:pointer;margin-top:4px;padding:6px 0}
+  .rtype{font-size:30px;font-weight:800;margin:14px 0 6px;
+    background:linear-gradient(90deg,#e0639a,#7d5fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rtag{font-size:15px;line-height:1.8;color:#6d5474}
+  .dim{margin:20px 0 4px}
+  .dim-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px}
+  .dim-row b{width:64px;flex:none;color:#5c4466}
+  .dim-bar{flex:1;height:9px;background:#f0e2f5;border-radius:99px;overflow:hidden}
+  .dim-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f2a7c3,#9d7bea)}
+  .dim-row span{width:86px;flex:none;color:#9678a5;font-size:12px;text-align:right}
+  .sec{margin-top:22px}
+  .sec h3{font-size:15px;color:#8a4f9e;margin-bottom:8px}
+  .sec p,.sec li{font-size:14.5px;line-height:1.85;color:#4a3550}
+  .sec ul{padding-left:20px}
+  .playlist{background:linear-gradient(135deg,#fdf0f6,#f1eafd);border-radius:16px;padding:16px 18px}
+  .foot{margin-top:26px;font-size:12px;line-height:1.8;color:#a58cae;text-align:center}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:#3d2c3f;color:#fff;font-size:13px;padding:10px 20px;border-radius:999px;transition:.3s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <div class="card" id="home">
+    <span class="tag">听歌习惯 · 关系自测</span>
+    <h1>你单曲循环的歌，<br>暴露你会爱上哪种人</h1>
+    <p class="sub">深夜循环的那首歌，你以为只是好听。其实你反复听的，是你没说出口的那部分：你需要多少确认、你的边界在哪、你习惯怎么表达、你到底在按什么标准选人。</p>
+    <p class="sub" style="margin-top:10px">16道听歌情境题，凭第一反应选。测完你会拿到：你的关系盲区、容易被哪种人吸引、相处雷区，和一份筛选清单。</p>
+    <div class="meta"><span>16道题</span><span>约2分钟</span><span>4个维度</span><span>6种结果</span></div>
+    <button class="btn" onclick="start()">开始测试</button>
+    <p class="foot">娱乐自测，非心理诊断，不保证婚恋结果。<br>结果只是一种自我观察的角度，认真生活的人都值得被好好对待。</p>
+  </div>
+
+  <!-- 答题 -->
+  <div class="card hidden" id="quiz">
+    <div class="qnum" id="qnum"></div>
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn" onclick="back()">← 上一题</button>
+  </div>
+
+  <!-- 结果 -->
+  <div class="card hidden" id="result">
+    <span class="tag">你的结果</span>
+    <div class="rtype" id="rtype"></div>
+    <p class="rtag" id="rtag"></p>
+    <div class="dim" id="dims"></div>
+    <div class="sec"><h3>🎧 你的关系盲区</h3><p id="rBlind"></p></div>
+    <div class="sec"><h3>💗 你容易被哪种人吸引</h3><p id="rAttract"></p></div>
+    <div class="sec"><h3>⚠️ 相处雷区</h3><p id="rMine"></p></div>
+    <div class="sec"><h3>✅ 筛选清单（下次心动前先过一遍）</h3><ul id="rList"></ul></div>
+    <div class="sec playlist"><h3>🌙 你的治愈歌单方向</h3><p id="rPlaylist"></p></div>
+    <button class="btn" onclick="copyResult()">一键复制结果文案</button>
+    <button class="btn ghost" onclick="restart()">再测一次</button>
+    <p class="foot">娱乐自测，非心理诊断，不保证婚恋结果。</p>
+  </div>
+
+</div>
+<div class="toast" id="toast">已复制，去分享吧</div>
+
+<script>
+// 维度：safe=安全感 boundary=边界感 express=表达方式 standard=选择标准
+// 每题4个选项，分值4/3/2/1（顺序已打乱），分高=该维度越稳定/清晰/直接/看长期
+const QUESTIONS=[
+ {d:"safe",q:"深夜单曲循环一首伤感的歌，循环到第几遍你会停？",o:[
+   ["听够了自己停，去睡觉",4],["越听越想起某个人，停不下来",1],
+   ["听几遍情绪缓过来就停",3],["要等有人回消息才睡得着，歌只是陪衬",2]]},
+ {d:"boundary",q:"你把私藏歌单分享给暧昧对象，对方说“这歌好土”。你会？",o:[
+   ["有点难受，默默把歌单设成私密",2],["笑着说口味不同，歌单照样公开",4],
+   ["当场删掉几首“土”的，怕被笑话",1],["嘴上没事，心里给对方扣一分",3]]},
+ {d:"express",q:"有句话想对某个人说，又说不出口。你通常？",o:[
+   ["发一首歌过去，歌词替我说",2],["憋着，等对方先开口",1],
+   ["直接说，说完反而轻松",4],["先发歌探探口风，再决定说不说",3]]},
+ {d:"standard",q:"第一次心动，最先打动你的通常是？",o:[
+   ["氛围感，那一瞬间的心跳",1],["对方说话做事靠不靠谱",4],
+   ["长相和气质，感觉对了再说",2],["聊得来，价值观合拍",3]]},
+ {d:"safe",q:"发出去的消息两小时没回，你的歌单会变成？",o:[
+   ["照常听自己的歌，没太在意",4],["切到伤感歌单，开始脑补剧情",1],
+   ["有点惦记，但该干嘛干嘛",3],["反复点开对话框，歌都听不进去",2]]},
+ {d:"boundary",q:"对方想24小时共享位置、互看手机，说这是“在乎”。你？",o:[
+   ["不太舒服，但怕拒绝显得心虚",2],["明确说不，我需要自己的空间",4],
+   ["答应了，反正我也没什么秘密",1],["可以偶尔报备，但不接受全天候监控",3]]},
+ {d:"express",q:"吵架了，你的第一反应更像哪首歌的歌词？",o:[
+   ["“算了，不说了”——冷处理",1],["“你到底懂不懂我”——等对方猜",2],
+   ["把不满一条条说清楚",4],["先冷静一晚，第二天好好谈",3]]},
+ {d:"standard",q:"一个人条件很好但聊不来，另一个人聊得来但条件一般。你？",o:[
+   ["聊得来重要，日子是过出来的",3],["先看感觉，没感觉条件再好也没用",2],
+   ["两个都不将就，继续等合适的",4],["条件好的那个，感情可以慢慢培养",1]]},
+ {d:"safe",q:"你听歌时最容易被哪句歌词戳中？",o:[
+   ["“别离开我”那类挽留的",1],["“我一个人也可以”那类自愈的",4],
+   ["“你到底爱不爱我”那类追问的",2],["“慢慢来，都会好的”那类安慰的",3]]},
+ {d:"boundary",q:"朋友起哄让你把暗恋做成歌单发朋友圈，你？",o:[
+   ["发就发了，反正没人知道说的是谁",3],["不发，我的感情不用向谁汇报",4],
+   ["被起哄得下不来台，硬着头皮发了",1],["私密发，仅自己可见",2]]},
+ {d:"express",q:"喜欢一个人，你表达好感的方式是？",o:[
+   ["分享歌单、发日常，慢慢渗透",3],["直接约出来，把话说开",4],
+   ["只敢点赞，不敢私聊",1],["发歌词截图，看对方接不接",2]]},
+ {d:"standard",q:"选歌你看什么，选人你就看什么——你选歌最看重？",o:[
+   ["旋律上头，第一耳就爱",1],["歌词写得好不好，耐不耐听",3],
+   ["歌手的人品和口碑",2],["这首歌能不能陪我走很久",4]]},
+ {d:"safe",q:"睡前歌单里全是慢歌，你的状态通常是？",o:[
+   ["想一个人想得睡不着",1],["放空放松，听着听着就睡了",4],
+   ["复盘今天说错的话",2],["有点孤单，但能自己消化",3]]},
+ {d:"boundary",q:"对方说“你朋友太多了，能不能少跟他们来往”。你？",o:[
+   ["为了关系，慢慢疏远朋友",1],["先问原因，但朋友圈不会说断就断",3],
+   ["这是红线，当场说清",4],["表面答应，私下照常联系",2]]},
+ {d:"express",q:"被误会了，你会？",o:[
+   ["发一首委屈的歌到朋友圈",2],["当面解释清楚，不留疙瘩",4],
+   ["什么都不说，清者自清",1],["等情绪过去，再找机会说",3]]},
+ {d:"standard",q:"一段关系走到哪一步，你才会认真考虑未来？",o:[
+   ["心动了就想天长地久",1],["相处舒服、吵架能解决，再谈未来",4],
+   ["对方条件达标了就考虑",2],["见过彼此最狼狈的样子还没走",3]]}
+];
+
+const DIMS={
+  safe:{name:"安全感",hi:"内在稳定",mid:"偶尔摇晃",lo:"需要确认"},
+  boundary:{name:"边界感",hi:"边界清晰",mid:"时软时硬",lo:"容易迁就"},
+  express:{name:"表达方式",hi:"直球表达",mid:"含蓄试探",lo:"憋着不说"},
+  standard:{name:"选择标准",hi:"看长期适配",mid:"感觉与条件并重",lo:"氛围优先"}
+};
+
+const RESULTS={
+ clear:{name:"清醒筛选型",tag:"你的歌单很杂，但你选人一点都不杂。你知道自己要什么，也敢对不对的人说不。",
+  blind:"你太会筛选，有时把“心动”也一起筛掉了。标准没错，但别让清单替你谈恋爱——偶尔允许自己被一个人打乱节奏，不丢人。",
+  attract:"你容易被同样清醒、说话算数的人吸引；那种忽冷忽热的，在你这儿活不过三天。",
+  mine:"雷区是把关系谈成面试。对方偶尔的脆弱和笨拙，不是减分项，别用考核代替相处。",
+  list:["心动时先问：他是让我安心，还是让我上头？","标准保留，但给“感觉”留一个名额","对方说到做到，比说得好听重要","筛选是为了靠近对的人，不是为了谁都不靠近"],
+  playlist:"治愈方向：清晨通勤的轻快独立流行、阳光感的城市民谣。你的歌单不需要救你，只需要陪你把日子过亮。"},
+ direct:{name:"直球表达型",tag:"你发歌从来不是暗示，你是真的想跟人聊这首歌。喜欢就说，不喜欢也说，省了所有人猜的时间。",
+  blind:"你的直球有时来得太快，对方还没准备好接。表达没错，节奏可以慢半拍——先确认对方也在往你这边走。",
+  attract:"你容易被有回应、接得住话的人吸引；最怕的是你一腔热情，对面已读乱回。",
+  mine:"雷区是把“说清楚”变成“说太满”。留一点没说完的话，给关系留呼吸的空隙。",
+  list:["直球之前先看对方的回应密度","说完喜欢，也要听完对方的答案","热情给对的人，是优点不是缺点","别用追问代替等待"],
+  playlist:"治愈方向：热烈真诚的乐队现场、合唱感强的流行摇滚。适合把情绪唱出来，而不是憋回去。"},
+ soft:{name:"温柔心软型",tag:"你的歌单里全是替别人难过的歌。你共情力很强，谁对你好一点，你就想加倍还回去。",
+  blind:"你最容易把“他需要我”误认成“他爱我”。心软不是问题，没有底线的心软才是。先照顾好自己的情绪，再去接住别人。",
+  attract:"你容易被脆弱、需要被照顾的人吸引，也容易被一句“我只有你了”留住。",
+  mine:"雷区是替对方找借口。迟到、失联、说话伤人，第一次是意外，第三次就是态度。",
+  list:["他对你好，要看行动不看眼泪","拒绝一次，看对方是理解还是翻脸","你的歌单里，至少留几首只为自己听","心软之前先问：我委屈吗？"],
+  playlist:"治愈方向：温柔的钢琴民谣、睡前向的治愈女声/男声慢歌。先把自己哄好，再去哄世界。"},
+ vibe:{name:"氛围心动型",tag:"你爱上一个人，往往先爱上那个瞬间：晚风、耳机里正好播到那首歌、他正好回头。你的心动很有画面感。",
+  blind:"氛围会散，日子不会。你容易为高光时刻买单，却没看清对方日常的样子。心动之后，记得睁眼看看他普通的那一面。",
+  attract:"你容易被有氛围感、会制造浪漫的人吸引；平淡但靠谱的，常常被你错过。",
+  mine:"雷区是上头期做决定。表白、复合、原谅，都等睡醒一觉再说。",
+  list:["心动后观察两周他的日常状态","浪漫看细节，靠谱看小事","上头时不做重大决定","问自己：没了氛围，我还喜欢他吗？"],
+  playlist:"治愈方向：落日感的R&B、微醺的爵士小调、城市夜晚的电子氛围乐。保留你的浪漫，但给它配一个清醒的早上。"},
+ guard:{name:"独立防备型",tag:"你的歌单是私密的，你的心也是。你一个人把日子过得很好，所以谁想进来，都得先过你这一关。",
+  blind:"你不是不需要爱，你是怕失控。防备保护了你，也挡住了想认真靠近你的人。试着把歌单分享出去一次，天不会塌。",
+  attract:"你容易被有耐心、不逼你、慢慢来的人打动；太热情的反而让你想逃。",
+  mine:"雷区是把所有关心都解读成打扰。对方问一句“到家了吗”，不是查岗，是惦记。",
+  list:["区分“被控制”和“被关心”","给对的人开一扇小窗，不用全开门","独立和亲密可以同时存在","说一句“我需要你”，不丢人"],
+  playlist:"治愈方向：一个人的深夜电台感、氛围电子、独处向的器乐。你的歌单本来就是避风港，偶尔也可以是邀请函。"},
+ slow:{name:"慢热观察型",tag:"你听歌要听很多遍才决定喜不喜欢，选人也一样。你不急着心动，你先观察，看这个人值不值得。",
+  blind:"观察太久，机会会凉。慢热没错，但别把“再看看”变成永远不开始。有些答案，要走进去才知道。",
+  attract:"你容易被稳定、温和、细水长流的人吸引；轰轰烈烈的，你第一反应是后退。",
+  mine:"雷区是把沉默当体贴。你不说，对方只能猜，猜久了就累了。",
+  list:["观察期给自己设个期限","好感不用等满分才表达","慢热可以，失联不行","主动一次，不会掉价"],
+  playlist:"治愈方向：耐听的经典慢歌、木吉他民谣、雨天窗边的爵士钢琴。适合慢慢听，也适合慢慢爱。"}
+};
+
+let cur=0, answers=new Array(QUESTIONS.length).fill(null), lastResult=null, lastScores=null;
+
+function start(){document.getElementById('home').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+  const q=QUESTIONS[cur];
+  document.getElementById('qnum').textContent="第 "+(cur+1)+" / "+QUESTIONS.length+" 题";
+  document.getElementById('pbar').style.width=(cur/QUESTIONS.length*100)+"%";
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('backBtn').style.visibility=cur===0?"hidden":"visible";
+  const box=document.getElementById('opts');box.innerHTML="";
+  q.o.forEach((opt,i)=>{
+    const b=document.createElement('button');b.className="opt"+(answers[cur]===i?" sel":"");
+    b.textContent=opt[0];
+    b.onclick=()=>{answers[cur]=i;b.classList.add('sel');
+      setTimeout(()=>{cur<QUESTIONS.length-1?(cur++,render()):finish();},180);};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function back(){if(cur>0){cur--;render();}}
+function scores(){
+  const s={safe:0,boundary:0,express:0,standard:0};
+  QUESTIONS.forEach((q,i)=>{s[q.d]+=q.o[answers[i]][1];});
+  return s;
+}
+function classify(s){
+  if(s.boundary>=12&&s.standard>=12&&s.express>=9)return RESULTS.clear;
+  if(s.express>=13&&s.boundary>=9)return RESULTS.direct;
+  if(s.boundary<=9&&s.safe<=10)return RESULTS.soft;
+  if(s.standard<=9&&s.express>=9)return RESULTS.vibe;
+  if(s.boundary>=12&&s.express<=9)return RESULTS.guard;
+  return RESULTS.slow;
+}
+function finish(){
+  document.getElementById('pbar').style.width="100%";
+  const s=scores(),r=classify(s);lastResult=r;lastScores=s;
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rtype').textContent=r.name;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rBlind').textContent=r.blind;
+  document.getElementById('rAttract').textContent=r.attract;
+  document.getElementById('rMine').textContent=r.mine;
+  document.getElementById('rPlaylist').textContent=r.playlist;
+  document.getElementById('rList').innerHTML=r.list.map(x=>"<li>"+x+"</li>").join("");
+  document.getElementById('dims').innerHTML=Object.keys(DIMS).map(k=>{
+    const v=s[k],label=v>=13?DIMS[k].hi:(v>=9?DIMS[k].mid:DIMS[k].lo);
+    return '<div class="dim-row"><b>'+DIMS[k].name+'</b><div class="dim-bar"><i style="width:'+
+      Math.round((v-4)/12*100)+'%"></i></div><span>'+label+'</span></div>';
+  }).join("");
+  window.scrollTo(0,0);
+}
+function copyResult(){
+  if(!lastResult)return;
+  const r=lastResult,s=lastScores;
+  const text="【你单曲循环的歌，暴露你会爱上哪种人】\n我的结果："+r.name+"\n"+r.tag+
+    "\n\n四维：安全感"+s.safe+"/16 · 边界感"+s.boundary+"/16 · 表达方式"+s.express+"/16 · 选择标准"+s.standard+"/16"+
+    "\n\n关系盲区："+r.blind+"\n容易被吸引："+r.attract+"\n相处雷区："+r.mine+
+    "\n筛选清单：\n"+r.list.map((x,i)=>(i+1)+". "+x).join("\n")+
+    "\n\n治愈歌单方向："+r.playlist+"\n\n（娱乐自测，非心理诊断，不保证婚恋结果）";
+  const done=()=>{const t=document.getElementById('toast');t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),1800);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){alert(text);}
+  document.body.removeChild(ta);
+}
+function restart(){cur=0;answers=new Array(QUESTIONS.length).fill(null);
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');window.scrollTo(0,0);}
+</script>
+</body>
+</html>
